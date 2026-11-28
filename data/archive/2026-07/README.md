@@ -21,27 +21,28 @@ The physical schema varies between pages. The designation `pdes` is numeric thro
 
 ## Processed datasets and result tables
 
-The author supplied two processed Parquet files. The [original-file checksums](processed/SHA256SUMS) identify the complete files before splitting.
+The global Parquet is available as numbered binary parts of up to 8 MiB. The class-relative parts are pending. The [parts directory](processed/parts/) holds the bytes in file order. The [whole-file checksums](processed/SHA256SUMS) identify the original Parquet files.
 
-| Original filename | Rows | Bytes |
-| --- | ---: | ---: |
-| `sbdb_orbital_weirdness_sbdb_asteroids_20260721T034404Z.parquet` | 1,553,106 | 387,162,952 |
-| `sbdb_class_relative_metrics.parquet` | 1,381,626 | 477,914,591 |
+| Original filename | Rows | Bytes | Archived parts |
+| --- | ---: | ---: | ---: |
+| `sbdb_orbital_weirdness_sbdb_asteroids_20260721T034404Z.parquet` | 1,553,106 | 387,162,952 | 47 |
+| `sbdb_class_relative_metrics.parquet` | 1,381,626 | 477,914,591 | Pending |
 
 The global dataset covers every raw SPK ID when compared as an integer. The class-relative dataset covers every ID in the quality-screened population. Its `W_visible` and `H_KL` values agree exactly with the corresponding global rows.
 
 All 12 supplied CSVs are in [results/tables](../../../results/tables/). Eight matched the existing files byte for byte. The four additions are `rank_stability_quality_screen.csv`, `top_H_KL_near_zero.csv`, `top_H_KL_signed_ascending.csv`, and `top_W_visible.csv`.
 
-Publication of the processed Parquet parts is pending.
-
 Exact reproduction of the July results still requires verification of the matching analysis code and configuration.
 
-## Download and verify
+## Download, verify, and restore
 
-[SHA256SUMS](SHA256SUMS) records the SHA-256 digest of the original manifest, all 32 raw pages, and all 12 result tables. Run these commands to download the archive and verify the files.
+[SHA256SUMS](SHA256SUMS) lists the raw manifest, the 32 raw pages, all 12 result tables, and each archived binary part. Run these commands from a shell with Git and GNU coreutils.
 
 ```sh
 git clone --depth 1 --single-branch --branch archive-july-2026 https://github.com/AggressiveLlama/orbital-weirdness-atlas.git july-2026-archive
 cd july-2026-archive/data/archive/2026-07
 sha256sum --check SHA256SUMS
+./processed/restore.sh sbdb_orbital_weirdness_sbdb_asteroids_20260721T034404Z.parquet
 ```
+
+The restore script concatenates each set of parts in order, checks the whole-file SHA-256 digest, and places the verified original in `processed/`.
