@@ -1,0 +1,13 @@
+{
+  "endpoint": "https://ssd-api.jpl.nasa.gov/sbdb_query.api",
+  "retrieved_utc": "2026-07-21 03:53:55 UTC",
+  "count_at_start": 1553106,
+  "count_at_end": 1553106,
+  "count_changed_during_download": false,
+  "page_size": 50000,
+  "fields": ["spkid", "full_name", "pdes", "name", "kind", "class", "neo", "pha", "t_jup", "moid", "moid_jup", "orbit_id", "epoch", "e", "a", "q", "i", "om", "w", "ma", "per", "ad", "sigma_e", "sigma_a", "sigma_q", "sigma_i", "sigma_om", "sigma_w", "condition_code", "data_arc", "n_obs_used", "two_body", "source", "soln_date", "H", "diameter", "albedo", "rot_per"],
+  "sb_kind": "a",
+  "constraints": {
+    "AND": ["e|GE|0", "e|LT|1", "i|DF"]
+  }
+}
