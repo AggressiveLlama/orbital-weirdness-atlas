@@ -1,6 +1,6 @@
 # July 2026 SBDB data archive
 
-The complete July raw snapshot contains 32 Parquet pages and the [original download manifest](raw/manifest.json). The project author supplied these files on November 28, 2026. All retain their original names and bytes.
+The July archive contains the raw snapshot, both processed datasets, and 12 result tables. The raw snapshot includes 32 Parquet pages and the [original download manifest](raw/manifest.json). The project author supplied these files on November 28, 2026. All retain their original names and bytes.
 
 The manifest records retrieval from the NASA/JPL Small-Body Database on **July 21, 2026 at 03:53:55 UTC**. The query selected asteroids with `0 <= e < 1` and a defined inclination. JPL reported 1,553,106 matching objects at both the start and end of the download.
 
@@ -21,12 +21,12 @@ The physical schema varies between pages. The designation `pdes` is numeric thro
 
 ## Processed datasets and result tables
 
-The global Parquet is available as numbered binary parts of up to 8 MiB. The class-relative parts are pending. The [parts directory](processed/parts/) holds the bytes in file order. The [whole-file checksums](processed/SHA256SUMS) identify the original Parquet files.
+Both original Parquet files are stored as numbered binary parts of up to 8 MiB. The last part of each file is shorter. The [parts directory](processed/parts/) holds the bytes in file order. The [whole-file checksums](processed/SHA256SUMS) identify the original Parquet files.
 
 | Original filename | Rows | Bytes | Archived parts |
 | --- | ---: | ---: | ---: |
 | `sbdb_orbital_weirdness_sbdb_asteroids_20260721T034404Z.parquet` | 1,553,106 | 387,162,952 | 47 |
-| `sbdb_class_relative_metrics.parquet` | 1,381,626 | 477,914,591 | Pending |
+| `sbdb_class_relative_metrics.parquet` | 1,381,626 | 477,914,591 | 57 |
 
 The global dataset covers every raw SPK ID when compared as an integer. The class-relative dataset covers every ID in the quality-screened population. Its `W_visible` and `H_KL` values agree exactly with the corresponding global rows.
 
@@ -42,7 +42,7 @@ Exact reproduction of the July results still requires verification of the matchi
 git clone --depth 1 --single-branch --branch archive-july-2026 https://github.com/AggressiveLlama/orbital-weirdness-atlas.git july-2026-archive
 cd july-2026-archive/data/archive/2026-07
 sha256sum --check SHA256SUMS
-./processed/restore.sh sbdb_orbital_weirdness_sbdb_asteroids_20260721T034404Z.parquet
+./processed/restore.sh
 ```
 
-The restore script concatenates each set of parts in order, checks the whole-file SHA-256 digest, and places the verified original in `processed/`.
+The restore script concatenates each set of parts in order, checks the whole-file SHA-256 digest, and places the verified original in `processed/`. Restoring both files uses 865,077,543 bytes of additional disk space. To restore just one, pass its original filename to the script.
