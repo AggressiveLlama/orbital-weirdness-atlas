@@ -31,3 +31,11 @@ cfeff43269af27b46223929d971e4b31bd51799ca009d68c82f0aba634b4cc77  raw/part-00140
 d72d972f74f2e42a94b1b2eb3c3c980016cb66ff508d41ea0a6ad5d36e8c637e  raw/part-001450000.parquet
 bdf6f8ae220c4083545392a1cf04ab2c07320ec30dfe3e44f9ebf45e61b59a82  raw/part-001500000.parquet
 b2a572f7628bcbc21ba113bc4c6eb9e3c34b8eb42fa8912bec4bd0c24d7a9494  raw/part-001550000.parquet
+6ff5d870cc9bb53b8fb294cbfdde2f9c04099e77a8b4d38a48b8e3ab2f91109f  ../../../results/tables/class_metric_summary.csv
+15530244f6ba3549b50970e2c712cd716f77b791babac88503b9b1d57db17673  ../../../results/tables/class_rank_stability_quality_screen.csv
+18f0ca5cd8697c138cf80b58208f789bedeab05404d53ea08cca6c81c02bdb43  ../../../results/tables/class_specific_weirdness_summary.csv
+0ca1bb34a0abe38d84ff2d31e47a4daade49a3281b374a1593f899471cf4b1f0  ../../../results/tables/class_top1_context_effects.csv
+bc99f26d97a85d362f2a159535b471eb4520c88e8e8bf506941c72df7cef92df  ../../../results/tables/metric_diagnostics.csv
+5944c894ad0aaea98386301be4c9f00c6f21cc6f00dcf40bda8ac34a14eb2b5d  ../../../results/tables/most_typical_W_visible_within_each_class.csv
+ebfd5bc3d873294e1dbf7b21f1d0715ab7a38544acfedec97d5067bb2338180e  ../../../results/tables/top_1pct_W_visible_class_enrichment.csv
+9348eef267239b678300d3c5b628a3b7750ca0a5fda6a9c175ff42c23dc4e325  ../../../results/tables/top_W_visible_within_each_class.csv

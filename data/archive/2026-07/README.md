@@ -19,11 +19,24 @@ The 1,553,106 rows have 1,553,106 distinct, nonblank `spkid` values. Retaining r
 
 The physical schema varies between pages. The designation `pdes` is numeric through offset 800,000 and text from 850,000 onward. From offset 900,000 onward the `name` column is boolean and contains only nulls.
 
-The processed dataset and the author's result-file uploads are pending for this archive. Exact reproduction of the July results still requires verification of the matching analysis code and configuration.
+## Processed datasets and result tables
+
+The author supplied two processed Parquet files. The [original-file checksums](processed/SHA256SUMS) identify the complete files before splitting.
+
+| Original filename | Rows | Bytes |
+| --- | ---: | ---: |
+| `sbdb_orbital_weirdness_sbdb_asteroids_20260721T034404Z.parquet` | 1,553,106 | 387,162,952 |
+| `sbdb_class_relative_metrics.parquet` | 1,381,626 | 477,914,591 |
+
+The global dataset covers every raw SPK ID when compared as an integer. The class-relative dataset covers every ID in the quality-screened population. Its `W_visible` and `H_KL` values agree exactly with the corresponding global rows.
+
+Eight of the 12 supplied CSVs already match their [archived result tables](../../../results/tables/) byte for byte. The two sets of processed file parts are pending. Four additional tables await publication, `rank_stability_quality_screen.csv`, `top_H_KL_near_zero.csv`, `top_H_KL_signed_ascending.csv`, and `top_W_visible.csv`.
+
+Exact reproduction of the July results still requires verification of the matching analysis code and configuration.
 
 ## Download and verify
 
-[SHA256SUMS](SHA256SUMS) records the SHA-256 digest of the original manifest and each raw page. Run these commands to download the archive and verify the files.
+[SHA256SUMS](SHA256SUMS) records the SHA-256 digest of the original manifest, all 32 raw pages, and the eight verified result tables. Run these commands to download the archive and verify the files.
 
 ```sh
 git clone --depth 1 --single-branch --branch archive-july-2026 https://github.com/AggressiveLlama/orbital-weirdness-atlas.git july-2026-archive
