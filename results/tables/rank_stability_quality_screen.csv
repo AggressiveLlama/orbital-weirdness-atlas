@@ -1,0 +1,4 @@
+ranking,top_100_jaccard,top_1000_jaccard
+W_visible descending,0.5625,0.5197568389057751
+H_KL nearest zero,0.680672268907563,0.4513788098693759
+H_KL signed ascending,0.5384615384615384,0.4524328249818446

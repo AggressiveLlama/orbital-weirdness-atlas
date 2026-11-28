@@ -30,13 +30,15 @@ The author supplied two processed Parquet files. The [original-file checksums](p
 
 The global dataset covers every raw SPK ID when compared as an integer. The class-relative dataset covers every ID in the quality-screened population. Its `W_visible` and `H_KL` values agree exactly with the corresponding global rows.
 
-Eight of the 12 supplied CSVs already match their [archived result tables](../../../results/tables/) byte for byte. The two sets of processed file parts are pending. Four additional tables await publication, `rank_stability_quality_screen.csv`, `top_H_KL_near_zero.csv`, `top_H_KL_signed_ascending.csv`, and `top_W_visible.csv`.
+All 12 supplied CSVs are in [results/tables](../../../results/tables/). Eight matched the existing files byte for byte. The four additions are `rank_stability_quality_screen.csv`, `top_H_KL_near_zero.csv`, `top_H_KL_signed_ascending.csv`, and `top_W_visible.csv`.
+
+Publication of the processed Parquet parts is pending.
 
 Exact reproduction of the July results still requires verification of the matching analysis code and configuration.
 
 ## Download and verify
 
-[SHA256SUMS](SHA256SUMS) records the SHA-256 digest of the original manifest, all 32 raw pages, and the eight verified result tables. Run these commands to download the archive and verify the files.
+[SHA256SUMS](SHA256SUMS) records the SHA-256 digest of the original manifest, all 32 raw pages, and all 12 result tables. Run these commands to download the archive and verify the files.
 
 ```sh
 git clone --depth 1 --single-branch --branch archive-july-2026 https://github.com/AggressiveLlama/orbital-weirdness-atlas.git july-2026-archive

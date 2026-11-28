@@ -39,3 +39,7 @@ bc99f26d97a85d362f2a159535b471eb4520c88e8e8bf506941c72df7cef92df  ../../../resul
 5944c894ad0aaea98386301be4c9f00c6f21cc6f00dcf40bda8ac34a14eb2b5d  ../../../results/tables/most_typical_W_visible_within_each_class.csv
 ebfd5bc3d873294e1dbf7b21f1d0715ab7a38544acfedec97d5067bb2338180e  ../../../results/tables/top_1pct_W_visible_class_enrichment.csv
 9348eef267239b678300d3c5b628a3b7750ca0a5fda6a9c175ff42c23dc4e325  ../../../results/tables/top_W_visible_within_each_class.csv
+5fe1a9fb72d1e2089ee3b45c9a6a96a13d9952784c2df73f2c0a5d4e512eeb5f  ../../../results/tables/rank_stability_quality_screen.csv
+2ad6d2d4101f1665c29ffda76f1a901d1f1aacbc52f5d6cc1a7a63a892211282  ../../../results/tables/top_H_KL_near_zero.csv
+f702c4b4f40e4ac06363cf15ec89123b12b58b2382403213bac23c34c8066db1  ../../../results/tables/top_H_KL_signed_ascending.csv
+f6cf81104675ffefa6a3aa7cdad230241afd07c514c0a4c6ff9bc18c391b4129  ../../../results/tables/top_W_visible.csv
