@@ -1,6 +1,6 @@
 # July 2026 SBDB data archive
 
-The July archive contains the raw snapshot, both processed datasets, 12 result tables, and 12 figures. The raw snapshot includes 32 Parquet pages and the [original download manifest](raw/manifest.json). The project author supplied the raw snapshot, processed datasets, and result tables on November 28, 2026. The raw files retain their original names and bytes.
+The July archive contains the raw snapshot, both processed datasets, 12 result tables, 12 figures, and eight R source files. The raw snapshot includes 32 Parquet pages and the [original download manifest](raw/manifest.json). The project author supplied the raw snapshot, processed datasets, and result tables on November 28, 2026. The raw files retain their original names and bytes.
 
 The manifest records retrieval from the NASA/JPL Small-Body Database on **July 21, 2026 at 03:53:55 UTC**. The query selected asteroids with `0 <= e < 1` and a defined inclination. JPL reported 1,553,106 matching objects at both the start and end of the download.
 
@@ -34,11 +34,17 @@ All 12 supplied CSVs are in [results/tables](../../../results/tables/). Eight ma
 
 The project author supplied the [12 July figures in WebP format](figures/) on December 3, 2026. The archive preserves their filenames and bytes as received. [Figure 04](figures/04_semimajor_axis_eccentricity_W_visible.webp) shows eccentricity versus semimajor axis, colored by `W_visible`.
 
-Exact reproduction of the July results still requires verification of the matching analysis code and configuration.
+## July analysis source and runtime
+
+On December 3, 2026, the project author supplied [eight R files](code/) as the source used for the July 21 analysis. The archive preserves their original bytes. Stages 01–04 load [`R/functions.R`](code/R/functions.R) from the project root. The [configuration](code/config.R) matches the [download manifest](raw/manifest.json) on the JPL endpoint, asteroid selection, all three filters, all 38 fields in order, and the 50,000-row page size.
+
+The [August 10 upload at `a5144c4`](https://github.com/AggressiveLlama/orbital-weirdness-atlas/tree/a5144c484a7242b308719e352944ddaf99b1fa84) contains stages 00–04, `config.R`, and `functions.R`. All seven August files have the same additional 49-byte, two-line author/contact header. The remaining bytes match the supplied files exactly. The August tree placed `functions.R` at its root and omitted the [July runner](code/run_all.R). That runner launches stages 00–04 in separate `Rscript` processes, including a live JPL download. The analysis scripts name all 12 archived CSVs and write 12 PNG figures with the same basenames as the supplied WebPs.
+
+The [July installer](code/00_install_packages.R) lists 13 R packages without pinning versions. The 32 raw pages and both processed files identify their Parquet writer as `parquet-cpp-arrow version 25.0.0`. The July R version, platform, and package versions remain unverified. The [repository lockfile](https://github.com/AggressiveLlama/orbital-weirdness-atlas/blob/27a4179b92fe21fa822609a3f25faa821cdccc33/renv.lock) first appeared on September 20 for the later validation. A replay from the archived inputs using the recovered source remains unverified.
 
 ## Download, verify, and restore
 
-[SHA256SUMS](SHA256SUMS) lists the raw manifest, the 32 raw pages, all 12 result tables, all 12 WebP figures, and each archived binary part. Run these commands from a shell with Git and GNU coreutils.
+[SHA256SUMS](SHA256SUMS) lists 169 files covering the raw manifest, 32 raw pages, 104 processed parts, 12 result tables, 12 WebP figures, and eight R source files. Run these commands from a shell with Git and GNU coreutils.
 
 ```sh
 git clone --depth 1 --single-branch --branch archive-july-2026 https://github.com/AggressiveLlama/orbital-weirdness-atlas.git july-2026-archive
